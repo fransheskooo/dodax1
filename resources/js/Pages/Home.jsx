@@ -28,7 +28,7 @@ export default function Home() {
                         {/* Navigation Links */}
                         <div className="hidden md:flex space-x-8">
                             <Link href="/" className="text-gray-700 hover:text-blue-600 font-medium">Home</Link>
-                            <Link href="/products" className="text-gray-700 hover:text-blue-600 font-medium">Shop</Link>
+                            <Link href="/shop" className="text-gray-700 hover:text-blue-600 font-medium">Shop</Link>
                             <Link href="/customize" className="text-gray-700 hover:text-blue-600 font-medium">Customize</Link>
                             <Link href="/brands" className="text-gray-700 hover:text-blue-600 font-medium">Brands</Link>
                             <Link href="/contact" className="text-gray-700 hover:text-blue-600 font-medium">Contact</Link>
@@ -49,7 +49,7 @@ export default function Home() {
                                 </svg>
                                 Cart (2)
                             </Link>
-                            <Link href="/products" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium">Shop Now</Link>
+                            <Link href="/shop" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium">Shop Now</Link>
                         </div>
                     </div>
                 </div>
@@ -67,10 +67,10 @@ export default function Home() {
                             Perfect for home, office, or garden.
                         </p>
                         <div className="flex justify-center space-x-4">
-                            <Link
-                                href="/products"
-                                className="inline-flex items-center px-8 py-3 border border-transparent text-lg font-medium rounded-lg text-white bg-blue-700 hover:bg-blue-800 transition-colors"
-                            >
+                                <Link
+                                    href="/shop"
+                                    className="inline-flex items-center px-8 py-3 border border-transparent text-lg font-medium rounded-lg text-white bg-blue-700 hover:bg-blue-800 transition-colors"
+                                >
                                 Shop Now
                             </Link>
                             <Link
@@ -119,10 +119,10 @@ export default function Home() {
                                         <span className="text-gray-700">Real camera cutout</span>
                                     </div>
                                 </div>
-                                <Link
-                                    href="/products/frost-air-case"
-                                    className="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
-                                >
+                            <Link
+                                href={`/products/${featuredProducts?.[0]?.slug || 'frost-air-case'}`}
+                                className="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                            >
                                     View Product
                                 </Link>
                             </div>
@@ -165,7 +165,7 @@ export default function Home() {
                                     Our most popular case for ultimate device safety.
                                 </p>
                                 <Link
-                                    href="/products/neo-frost-shield"
+                                    href={`/products/${bestSellers?.[0]?.slug || 'neo-frost-shield'}`}
                                     className="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
                                 >
                                     View Product
@@ -199,7 +199,7 @@ export default function Home() {
                             <h3 className="font-semibold text-gray-900 mb-2">Crystal Shield</h3>
                             <p className="text-lg font-bold text-gray-900 mb-4">P699</p>
                             <Link
-                                href="/products/crystal-shield"
+                                href="/shop/crystal-shield"
                                 className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-center block"
                             >
                                 View
@@ -221,7 +221,7 @@ export default function Home() {
                             <h3 className="font-semibold text-gray-900 mb-2">Titan Grip</h3>
                             <p className="text-lg font-bold text-gray-900 mb-4">P1,099</p>
                             <Link
-                                href="/products/titan-grip"
+                                href="/shop/titan-grip"
                                 className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-center block"
                             >
                                 View
@@ -243,7 +243,7 @@ export default function Home() {
                             <h3 className="font-semibold text-gray-900 mb-2">Aura Pattern</h3>
                             <p className="text-lg font-bold text-gray-900 mb-4">P949</p>
                             <Link
-                                href="/products/aura-pattern"
+                                href="/shop/aura-pattern"
                                 className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-center block"
                             >
                                 View
@@ -265,7 +265,7 @@ export default function Home() {
                             <h3 className="font-semibold text-gray-900 mb-2">Print Your Style</h3>
                             <p className="text-lg font-bold text-gray-900 mb-4">P1,249</p>
                             <Link
-                                href="/products/print-your-style"
+                                href="/shop/print-your-style"
                                 className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-center block"
                             >
                                 View
@@ -292,7 +292,7 @@ export default function Home() {
                             </div>
                             <h3 className="font-semibold text-gray-900 mb-2">Clear Cases</h3>
                             <p className="text-sm text-gray-600 mb-4">Minimal transparency</p>
-                            <Link href="/products?category=clear" className="text-blue-600 hover:text-blue-700 font-medium text-sm">
+                            <Link href="/shop?category=clear" className="text-blue-600 hover:text-blue-700 font-medium text-sm">
                                 Shop Now
                             </Link>
                         </div>
@@ -305,7 +305,7 @@ export default function Home() {
                             </div>
                             <h3 className="font-semibold text-gray-900 mb-2">Rugged Cases</h3>
                             <p className="text-sm text-gray-600 mb-4">Maximum defense</p>
-                            <Link href="/products?category=rugged" className="text-blue-600 hover:text-blue-700 font-medium text-sm">
+                            <Link href="/shop?category=rugged" className="text-blue-600 hover:text-blue-700 font-medium text-sm">
                                 Shop Now
                             </Link>
                         </div>
@@ -318,7 +318,7 @@ export default function Home() {
                             </div>
                             <h3 className="font-semibold text-gray-900 mb-2">Designer Cases</h3>
                             <p className="text-sm text-gray-600 mb-4">Bold patterns</p>
-                            <Link href="/products?category=designer" className="text-blue-600 hover:text-blue-700 font-medium text-sm">
+                            <Link href="/shop?category=designer" className="text-blue-600 hover:text-blue-700 font-medium text-sm">
                                 Shop Now
                             </Link>
                         </div>
