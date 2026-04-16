@@ -26,7 +26,7 @@ export default function AppLayout({ children }) {
                                 <Link href="/" className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
                                     Home
                                 </Link>
-                                <Link href="/products" className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+<Link href="/shop" className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
                                     Shop
                                 </Link>
                                 <Link href="/customize" className="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
@@ -106,7 +106,7 @@ export default function AppLayout({ children }) {
                         <Link href="/" className="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-50 hover:border-gray-300">
                             Home
                         </Link>
-                        <Link href="/products" className="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-50 hover:border-gray-300">
+<Link href="/shop" className="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-50 hover:border-gray-300">
                             Shop
                         </Link>
                         <Link href="/customize" className="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-50 hover:border-gray-300">
@@ -137,7 +137,7 @@ export default function AppLayout({ children }) {
                         <div>
                             <h3 className="text-sm font-semibold text-gray-900 tracking-wider uppercase">Products</h3>
                             <ul className="mt-4 space-y-4">
-                                <li><Link href="/products" className="text-base text-gray-500 hover:text-gray-900">All Cases</Link></li>
+<li><Link href="/shop" className="text-base text-gray-500 hover:text-gray-900">All Products</Link></li>
                                 <li><Link href="/products?category=clear-cases" className="text-base text-gray-500 hover:text-gray-900">Clear Cases</Link></li>
                                 <li><Link href="/products?category=rugged-cases" className="text-base text-gray-500 hover:text-gray-900">Rugged Cases</Link></li>
                                 <li><Link href="/products?category=designer-cases" className="text-base text-gray-500 hover:text-gray-900">Designer Cases</Link></li>

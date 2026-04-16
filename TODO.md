@@ -1,40 +1,27 @@
-## GreenLeaf Garden Store - Implementation TODO
+# Inertia.js Functionality Fixes - Progress Tracker
 
-### Phase 1: Dependencies & Core Models/DB ✅ [PENDING]
-- [ ] Install dompdf dependency via execute_command
-- [ ] Create migration for plant fields (care_level, sunlight_requirement)
-- [ ] Update Product model with new fields/relationships/scopes
-- [ ] Update ProductController validation/filters for new fields
+## Plan Status: ✅ APPROVED
 
-### Phase 2: Observer + Mail + PDF ✅ [PENDING]
-- [ ] Create app/Observers/OrderObserver.php
-- [ ] Register observer in AppServiceProvider.php
-- [ ] Create app/Mail/OrderConfirmationMail.php
-- [ ] Create app/Services/PdfService.php
+**Root Causes Fixed**:
+- [x] app.jsx: Wrong createRoot → createInertiaApp bootstrap
+- [x] Route mismatches (/shop vs /products)
+- [x] Broken links/buttons (Inertia router)
+- [x] Cart/auth shared props integration
+- [ ] Missing admin pages (postponed)
 
-### Phase 3: Config & Seeds ✅ [PENDING]
-- [ ] Update config/mail.php and guide .env
-- [ ] Update CategorySeeder.php (plant categories)
-- [ ] Update ProductSeeder.php (plant data)
-- [ ] Update UserSeeder.php (admin/customer)
+**Step 1: Fix app.jsx bootstrap** ✅
+**Step 2: Update Home.jsx links/content** ✅
+**Step 3: Fix AppLayout.jsx links** ✅
+**Step 4: Test & clear caches** [PENDING]
 
-### Phase 4: Frontend Theming & Features ✅ [PENDING]
-- [ ] Retheme resources/js/Pages/Home.jsx to GreenLeaf plants
-- [ ] Update resources/js/Pages/Products/Index.jsx (add care/sun filters)
-- [ ] Update AppLayout.jsx navbar branding
-- [ ] Create/enhance Admin/Dashboard.jsx, Reports/Index.jsx
-- [ ] Ensure Cart/Checkout/Order pages functional w/ plant theme
+**Post-Fix Checklist**:
+- [ ] Homepage renders via Inertia
+- [ ] Shop nav → /products (working)
+- [ ] Add to cart works (no page flash)
+- [ ] Filters persist/search work
+- [ ] Cart update/remove work
+- [ ] Auth dropdown works
+- [ ] Commands: `npm run dev && php artisan optimize:clear`
 
-### Phase 5: Reports Enhancement & Complex Queries ✅ [PENDING]
-- [ ] Enhance AdminController::reports() w/ date filter/PDF
-- [ ] Add routes for PDF downloads
-- [ ] Complex queries: top selling plants, sales by category/monthly
-
-### Phase 6: Testing & Polish ✅ [PENDING]
-- [ ] Update missing React components
-- [ ] Run migrations/seeds
-- [ ] Test end-to-end: auth/shop/cart/checkout/admin/reports
-- [ ] Final attempt_completion w/ setup commands
-
-**Progress: 0/20 steps complete**
+**Completed Steps**: ~~Strike-through~~
 
