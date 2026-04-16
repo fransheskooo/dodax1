@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'default' => env('MAIL_MAILER', 'log'),
+'default' => env('MAIL_MAILER', 'smtp'), // Use Mailtrap for local emails
 
     /*
     |--------------------------------------------------------------------------
@@ -110,9 +110,21 @@ return [
     |
     */
 
-    'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+'from' => [
+        'address' => env('MAIL_FROM_ADDRESS', 'noreply@greenleafgarden.com'),
+        'name' => env('MAIL_FROM_NAME', 'GreenLeaf Garden Store'),
     ],
+    /*
+    For development, use Mailtrap (sign up at mailtrap.io):
+    .env:
+    MAIL_MAILER=smtp
+    MAIL_HOST=smtp.mailtrap.io
+    MAIL_PORT=2525
+    MAIL_USERNAME=your-mailtrap-username
+    MAIL_PASSWORD=your-mailtrap-password
+    MAIL_ENCRYPTION=tls
+    MAIL_FROM_ADDRESS=noreply@greenleafgarden.com
+    MAIL_FROM_NAME="GreenLeaf Garden Store"
+    */
 
 ];

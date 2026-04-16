@@ -10,6 +10,11 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    public function shop(Request $request)
+    {
+        return $this->index($request);
+    }
+
     public function index(Request $request)
     {
         $query = Product::with('category')->active();
@@ -21,6 +26,14 @@ class ProductController extends Controller
 
         if ($request->category) {
             $query->where('category_id', $request->category);
+        }
+
+        if ($request->care_level) {
+            $query->careLevel($request->care_level);
+        }
+
+        if ($request->sunlight_requirement) {
+            $query->sunlight($request->sunlight_requirement);
         }
 
         if ($request->brand) {
@@ -47,13 +60,17 @@ class ProductController extends Controller
 
         $products = $query->paginate(12);
         $categories = Category::where('is_active', true)->get();
+        $careLevels = ['Easy', 'Moderate', 'Hard'];
+        $sunlightReqs = ['Full Sun', 'Partial Shade', 'Shade'];
         $brands = Product::distinct()->pluck('brand')->filter();
 
         return inertia('Products/Index', [
             'products' => $products,
             'categories' => $categories,
+            'care_levels' => $careLevels,
+            'sunlight_requirements' => $sunlightReqs,
             'brands' => $brands,
-            'filters' => $request->only(['search', 'category', 'brand', 'sort'])
+            'filters' => $request->only(['search', 'category', 'care_level', 'sunlight_requirement', 'brand', 'sort'])
         ]);
     }
 
@@ -88,11 +105,13 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'compare_price' => 'nullable|numeric|min:0',
-            'sku' => 'required|string|unique:products,sku',
+'sku' => 'required|string|unique:products,sku',
             'category_id' => 'required|exists:categories,id',
+            'care_level' => 'nullable|in:Easy,Moderate,Hard',
+            'sunlight_requirement' => 'nullable|in:Full Sun,Partial Shade,Shade',
             'brand' => 'nullable|string|max:100',
             'material' => 'nullable|string|max:100',
-            'protection_level' => 'nullable|string|max:100',
+            'care_instructions' => 'nullable|text', // repurposed from protection_level for plants
             'warranty' => 'nullable|string|max:100',
             'stock_quantity' => 'required|integer|min:0',
             'is_featured' => 'boolean',
@@ -148,11 +167,13 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'compare_price' => 'nullable|numeric|min:0',
-            'sku' => 'required|string|unique:products,sku,' . $product->id,
+'sku' => 'required|string|unique:products,sku,' . $product->id,
             'category_id' => 'required|exists:categories,id',
+            'care_level' => 'nullable|in:Easy,Moderate,Hard',
+            'sunlight_requirement' => 'nullable|in:Full Sun,Partial Shade,Shade',
             'brand' => 'nullable|string|max:100',
             'material' => 'nullable|string|max:100',
-            'protection_level' => 'nullable|string|max:100',
+            'care_instructions' => 'nullable|text',
             'warranty' => 'nullable|string|max:100',
             'stock_quantity' => 'required|integer|min:0',
             'is_featured' => 'boolean',

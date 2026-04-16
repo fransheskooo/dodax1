@@ -58,6 +58,11 @@ class User extends Authenticatable
         return $this->hasMany(Cart::class);
     }
 
+    public function cartItems()
+    {
+        return $this->hasManyThrough(CartItem::class, Cart::class);
+    }
+
     public function orders()
     {
         return $this->hasMany(Order::class);

@@ -28,6 +28,7 @@ class Order extends Model
         'shipping_notes',
         'shipped_at',
         'delivered_at',
+        'invoice_path',
     ];
 
     protected $casts = [
@@ -36,7 +37,8 @@ class Order extends Model
         'discount_amount' => 'decimal:2',
         'total_amount' => 'decimal:2',
         'shipped_at' => 'datetime',
-        'delivered_at' => 'datetime',
+'delivered_at' => 'datetime',
+        'invoice_path' => 'string',
     ];
 
     public function user()

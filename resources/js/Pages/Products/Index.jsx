@@ -6,9 +6,11 @@ export default function ProductIndex() {
     const { products, categories, brands, filters } = usePage().props;
     const [localFilters, setLocalFilters] = useState(filters || {});
     
-    const { data, setData, get, processing } = useForm({
+        const { data, setData, get, processing } = useForm({
         search: filters.search || '',
         category: filters.category || '',
+        care_level: filters.care_level || '',
+        sunlight_requirement: filters.sunlight_requirement || '',
         brand: filters.brand || '',
         sort: filters.sort || '',
     });
@@ -27,6 +29,8 @@ export default function ProductIndex() {
         get(`/products?${params.toString()}`);
     };
 
+    const { care_levels, sunlight_requirements } = usePage().props;
+
     const addToCart = (productId) => {
         useForm().post('/cart/add', {
             product_id: productId,
@@ -39,13 +43,13 @@ export default function ProductIndex() {
 
     return (
         <AppLayout>
-            <Head title="Products" />
+<Head title="Shop Plants" />
             
             <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="mb-8">
-                    <h1 className="text-3xl font-extrabold text-gray-900">Product Listing</h1>
-                    <p className="mt-2 text-gray-600">Browse our collection of premium phone cases</p>
+                    <h1 className="text-3xl font-extrabold text-gray-900">GreenLeaf Garden Store</h1>
+                    <p className="mt-2 text-gray-600">Discover our collection of premium plants</p>
                 </div>
 
                 <div className="flex flex-col lg:flex-row gap-8">
@@ -90,6 +94,42 @@ export default function ProductIndex() {
                             </div>
 
                             {/* Brand Filter */}
+                            <div className="mb-6">
+                                <label htmlFor="care_level" className="block text-sm font-medium text-gray-700 mb-2">
+                                    Care Level
+                                </label>
+                                <select
+                                    id="care_level"
+                                    value={data.care_level}
+                                    onChange={(e) => handleFilter('care_level', e.target.value)}
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                >
+                                    <option value="">All Levels</option>
+                                    {care_levels.map((level) => (
+                                        <option key={level} value={level}>
+                                            {level}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div className="mb-6">
+                                <label htmlFor="sunlight_requirement" className="block text-sm font-medium text-gray-700 mb-2">
+                                    Sunlight
+                                </label>
+                                <select
+                                    id="sunlight_requirement"
+                                    value={data.sunlight_requirement}
+                                    onChange={(e) => handleFilter('sunlight_requirement', e.target.value)}
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                >
+                                    <option value="">All Light Levels</option>
+                                    {sunlight_requirements.map((req) => (
+                                        <option key={req} value={req}>
+                                            {req}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
                             <div className="mb-6">
                                 <label htmlFor="brand" className="block text-sm font-medium text-gray-700 mb-2">
                                     Brand

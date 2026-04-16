@@ -1,19 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title inertia>{{ config('app.name', 'CaseCraft') }}</title>
-    
-    <!-- Scripts -->
+
+    @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
-    
-    <!-- Styles -->
-    <style>
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-    </style>
+
+    @inertiaHead
 </head>
 <body>
     @inertia

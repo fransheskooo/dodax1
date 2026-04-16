@@ -22,6 +22,9 @@ return new class extends Migration
             $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->string('brand', 100)->nullable();
             $table->string('material', 100)->nullable();
+            $table->text('care_instructions')->nullable();
+            $table->enum('care_level', ['Easy', 'Moderate', 'Hard'])->nullable();
+            $table->enum('sunlight_requirement', ['Full Sun', 'Partial Shade', 'Shade'])->nullable();
             $table->string('protection_level', 100)->nullable();
             $table->string('warranty', 100)->nullable();
             $table->string('image', 255)->nullable();

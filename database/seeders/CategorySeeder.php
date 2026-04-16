@@ -12,35 +12,35 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $categories = [
+$categories = [
             [
-                'name' => 'Clear Cases',
-                'slug' => 'clear-cases',
-                'description' => 'Transparent cases that showcase your phone\'s original design while providing protection.',
+                'name' => 'Indoor Plants',
+                'slug' => 'indoor-plants',
+                'description' => 'Perfect for home and office environments with low to moderate light.',
                 'is_active' => true,
             ],
             [
-                'name' => 'Rugged Cases',
-                'slug' => 'rugged-cases',
-                'description' => 'Heavy-duty cases designed for maximum protection against drops and impacts.',
+                'name' => 'Outdoor Plants',
+                'slug' => 'outdoor-plants',
+                'description' => 'Hardy plants suitable for gardens, patios, and outdoor spaces.',
                 'is_active' => true,
             ],
             [
-                'name' => 'Designer Cases',
-                'slug' => 'designer-cases',
-                'description' => 'Stylish cases with unique designs and patterns to express your personality.',
+                'name' => 'Succulents & Cacti',
+                'slug' => 'succulents-cacti',
+                'description' => 'Low-maintenance, drought-tolerant plants perfect for beginners.',
                 'is_active' => true,
             ],
             [
-                'name' => 'Custom Cases',
-                'slug' => 'custom-cases',
-                'description' => 'Personalized cases with your own photos, designs, or artwork.',
+                'name' => 'Flowering Plants',
+                'slug' => 'flowering-plants',
+                'description' => 'Beautiful blooming plants that add color and fragrance to your space.',
                 'is_active' => true,
             ],
             [
-                'name' => 'MagSafe Cases',
-                'slug' => 'magsafe-cases',
-                'description' => 'Cases compatible with MagSafe accessories and wireless charging.',
+                'name' => 'Rare & Exotic',
+                'slug' => 'rare-exotic',
+                'description' => 'Unique and premium plants for collectors and enthusiasts.',
                 'is_active' => true,
             ],
         ];

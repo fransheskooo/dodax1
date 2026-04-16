@@ -9,7 +9,7 @@ export default function AppLayout({ children }) {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <Head title="CaseCraft" />
+<Head title="GreenLeaf Garden Store" />
             
             {/* Navigation */}
             <nav className="bg-white shadow-sm border-b border-gray-200">
@@ -17,8 +17,8 @@ export default function AppLayout({ children }) {
                     <div className="flex justify-between h-16">
                         <div className="flex">
                             {/* Logo */}
-                            <Link href="/" className="flex-shrink-0 flex items-center">
-                                <span className="text-2xl font-bold text-blue-600">CaseCraft</span>
+<Link href="/" className="flex-shrink-0 flex items-center">
+                                <span className="text-2xl font-bold text-green-600">GreenLeaf</span>
                             </Link>
 
                             {/* Desktop Navigation */}
@@ -129,9 +129,9 @@ export default function AppLayout({ children }) {
                 <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                         <div>
-                            <h3 className="text-sm font-semibold text-gray-900 tracking-wider uppercase">CaseCraft</h3>
+<h3 className="text-sm font-semibold text-gray-900 tracking-wider uppercase">GreenLeaf Garden Store</h3>
                             <p className="mt-4 text-base text-gray-500">
-                                Premium phone cases that protect your device in style.
+                                Premium plants delivered to your door. Fresh, healthy, ready to thrive.
                             </p>
                         </div>
                         <div>
@@ -162,7 +162,7 @@ export default function AppLayout({ children }) {
                     </div>
                     <div className="mt-8 border-t border-gray-200 pt-8">
                         <p className="text-base text-gray-400 text-center">
-                            &copy; 2024 CaseCraft. All rights reserved.
+&copy; 2024 GreenLeaf Garden Store. All rights reserved.
                         </p>
                     </div>
                 </div>

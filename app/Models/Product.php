@@ -9,10 +9,12 @@ class Product extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
+protected $fillable = [
         'name',
         'slug',
         'description',
+        'care_level',
+        'sunlight_requirement',
         'price',
         'compare_price',
         'sku',
@@ -83,8 +85,18 @@ class Product extends Model
         return $query->where('is_best_seller', true);
     }
 
-    public function scopeByCategory($query, $categoryId)
+public function scopeByCategory($query, $categoryId)
     {
         return $query->where('category_id', $categoryId);
+    }
+
+    public function scopeCareLevel($query, $level)
+    {
+        return $query->where('care_level', $level);
+    }
+
+    public function scopeSunlight($query, $requirement)
+    {
+        return $query->where('sunlight_requirement', $requirement);
     }
 }

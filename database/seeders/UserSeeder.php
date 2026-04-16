@@ -14,15 +14,15 @@ class UserSeeder extends Seeder
     {
         // Create admin user
         \App\Models\User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@casecraft.com',
+'name' => 'Garden Admin',
+            'email' => 'admin@greenleafgarden.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'role' => 'admin',
             'phone' => '09123456789',
-            'address' => '123 Admin Street',
-            'city' => 'Manila',
+            'address' => '123 Green Leaf Ave',
+            'city' => 'Quezon City',
             'province' => 'Metro Manila',
-            'postal_code' => '1000',
+            'postal_code' => '1100',
         ]);
 
         // Create sample customers
